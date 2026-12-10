@@ -1,7 +1,7 @@
 #ifndef MAIN_UTILS_H
 # define MAIN_UTILS_H
 
-# include "libft.h"
+# include "../libft.h"
 
 int		words_counter(int ac, char **av);
 int		words_copy(int ac, char **av, char **tokens);
@@ -32,8 +32,8 @@ typedef struct s_bench
 
 typedef struct s_chunk
 {
-    int    start;
-    int    end;
-}    t_chunk;
+	int	start;
+	int	end;
+}		t_chunk;
 
 #endif

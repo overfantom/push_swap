@@ -1,6 +1,6 @@
 #include "../ft_printf/ft_printf.h"
 #include "../libft.h"
-#include "../main_utils.h"
+#include "../main/main_utils.h"
 #include "../operations/operations.h"
 #include "../utils/utils.h"
 

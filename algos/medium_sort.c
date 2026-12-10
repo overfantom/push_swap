@@ -1,13 +1,13 @@
 #include "../ft_printf/ft_printf.h"
 #include "../libft.h"
-#include "../main_utils.h"
+#include "../main/main_utils.h"
 #include "../operations/operations.h"
 #include "../utils/utils.h"
 
 void		benchmark_printer(t_bench bench);
 
-static void	rotate_max(t_list *b, int max_index_pos, int size,
-		t_bench benchmark)
+static void	rotate_max(t_list **b, int max_index_pos, int size,
+		t_bench *benchmark)
 {
 	int	rot;
 
@@ -33,21 +33,23 @@ static void	rotate_max(t_list *b, int max_index_pos, int size,
 	}
 }
 
-void	bring_max_to_top(t_list b, t_bench benchmark)
+void	bring_max_to_top(t_list **b, t_bench *benchmark)
 {
 	int	max_index_pos;
 	int	size_b;
 
-	size_b = ft_lstsize(b);
+	if (!b || !*b)
+		return ;
+	size_b = ft_lstsize(*b);
 	max_index_pos = find_max_pos(*b);
 	if (max_index_pos == 0)
 		return ;
 	rotate_max(b, max_index_pos, size_b, benchmark);
 }
 
-void	push_back_to_a(t_list a, t_list *b, t_bench benchmark, int bench)
+void	push_back_to_a(t_list **a, t_list **b, t_bench *benchmark, int bench)
 {
-	while (b)
+	while (b && *b)
 	{
 		bring_max_to_top(b, benchmark);
 		push(b, a);
@@ -55,20 +57,20 @@ void	push_back_to_a(t_list a, t_list *b, t_bench benchmark, int bench)
 		benchmark->pa += 1;
 	}
 	if (bench)
-		benchmark_printer(benchmark);
+		benchmark_printer(*benchmark);
 }
 
-static void	process_chunks(t_list *a, t_list b, t_chunk chunk,
-		t_bench benchmark)
+static void	process_chunks(t_list **a, t_list **b, t_chunk chunk,
+		t_bench *benchmark)
 {
 	int	size;
 	int	i;
 
 	i = 0;
-	size = ft_lstsize(a);
-	while (a && i++ < size)
+	size = ft_lstsize(*a);
+	while (*a && i++ < size)
 	{
-		if ((a)->index >= chunk.start && (a)->index <= chunk.end)
+		if ((*a)->index >= chunk.start && (*a)->index <= chunk.end)
 		{
 			push(a, b);
 			ft_printf("pb\n");
@@ -83,23 +85,25 @@ static void	process_chunks(t_list *a, t_list b, t_chunk chunk,
 	}
 }
 
-void	medium_sort(t_list a, t_list b, int bench)
+void	medium_sort(t_list **a, t_list **b, int bench)
 {
-	int		chunk_size;
-	t_chunk	chunk;
-	t_bench	benchmark;
-	t_list	copy;
+	int chunk_size;
+	t_chunk chunk;
+	t_bench benchmark;
+	t_list *copy;
 
+	if (!a || !*a)
+		return ;
 	ft_memset(&benchmark, 0, sizeof(t_bench));
-	chunk_size = get_chunk_size(ft_lstsize(a));
-	copy = ft_lstmap(a, empty, &del);
+	chunk_size = get_chunk_size(ft_lstsize(*a));
+	copy = ft_lstmap(*a, empty, &del);
 	buble_sort(&copy);
 	ranking(&copy);
 	set_rank(a, &copy);
 	ft_lstclear(&copy, &del);
 	chunk.start = 0;
 	chunk.end = chunk_size - 1;
-	while (a)
+	while (*a)
 	{
 		process_chunks(a, b, chunk, &benchmark);
 		chunk.start = chunk.end + 1;

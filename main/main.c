@@ -1,7 +1,7 @@
-#include "algos/algos.h"
-#include "libft.h"
+#include "../algos/algos.h"
+#include "../libft.h"
+#include "../utils/utils.h"
 #include "main_utils.h"
-#include "utils/utils.h"
 #include <stdio.h>
 #include <unistd.h>
 
