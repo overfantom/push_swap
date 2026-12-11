@@ -45,6 +45,8 @@ void	simple_sort(t_list **a, t_list **b, int bench)
 		min_pos = find_min_position(*a);
 		size = ft_lstsize(*a);
 		rotate_min(a, min_pos, size, &benchmark);
+		if(size==2)
+			break;
 		push(a, b);
 		ft_printf("pb\n");
 		benchmark.pb += 1;

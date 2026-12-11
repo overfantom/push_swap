@@ -12,7 +12,7 @@ void	algo_choice(t_list **stack_a, t_list **stack_b, int bench, int algo)
 	t_bench	benchmark;
 
 	ft_memset(&benchmark, 0, sizeof(t_bench));
-	if (algo == 2)
+	if (algo == 2 || ft_lstsize(*stack_a) <= 5)
 		simple_sort(stack_a, stack_b, bench);
 	else if (algo == 3)
 		medium_sort(stack_a, stack_b, bench, &benchmark);
@@ -20,6 +20,7 @@ void	algo_choice(t_list **stack_a, t_list **stack_b, int bench, int algo)
 		complex_sort(stack_a, stack_b, bench);
 	else if (algo == 5 || algo == 1)
 	{
+		
 		if (compute_disorder(*stack_a) < 0.2)
 			simple_sort(stack_a, stack_b, bench);
 		else if (compute_disorder(*stack_a) > 0.2
@@ -68,4 +69,5 @@ int	main(int ac, char **av)
 		return (0);
 	indexer(&stack_a);
 	algo_choice(&stack_a, &stack_b, bench, algo);
+	print_list(stack_a);
 }

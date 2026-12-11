@@ -15,6 +15,7 @@ static char	*strategy(int algo)
 
 void	benchmark_printer(t_bench bench)
 {
+	
 	ft_printf("[bench] disorder:	%d%\n", bench.disorder);
 	ft_printf("[bench] strategy:	%s\n", strategy(bench.strategy));
 	ft_printf("[bench] total_ops:	%d\n", bench.sa + bench.sb + bench.ss
