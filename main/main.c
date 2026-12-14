@@ -7,28 +7,35 @@
 
 double	compute_disorder(t_list *stack);
 
+void	adaptive_algo(t_list **stack_a, t_list **stack_b, int bench, int algo)
+{
+	if (compute_disorder(*stack_a) < 0.2)
+		simple_sort(stack_a, stack_b, bench);
+	else if (compute_disorder(*stack_a) > 0.2
+		&& compute_disorder(*stack_a) < 0.5)
+		medium_sort(stack_a, stack_b, bench);
+	else
+		complex_sort(stack_a, stack_b, bench);
+}
+
 void	algo_choice(t_list **stack_a, t_list **stack_b, int bench, int algo)
 {
-	t_bench	benchmark;
+	t_list	*current;
 
-	ft_memset(&benchmark, 0, sizeof(t_bench));
+	current = *stack_a;
+	while (current != NULL)
+	{
+		current->algo = algo;
+		current = current->next;
+	}
 	if (algo == 2 || ft_lstsize(*stack_a) <= 5)
 		simple_sort(stack_a, stack_b, bench);
 	else if (algo == 3)
-		medium_sort(stack_a, stack_b, bench, &benchmark);
+		medium_sort(stack_a, stack_b, bench);
 	else if (algo == 4)
 		complex_sort(stack_a, stack_b, bench);
 	else if (algo == 5 || algo == 1)
-	{
-		
-		if (compute_disorder(*stack_a) < 0.2)
-			simple_sort(stack_a, stack_b, bench);
-		else if (compute_disorder(*stack_a) > 0.2
-			&& compute_disorder(*stack_a) < 0.5)
-			medium_sort(stack_a, stack_b, bench, &benchmark);
-		else
-			complex_sort(stack_a, stack_b, bench);
-	}
+		adaptive_algo(stack_a, stack_b, bench, algo);
 }
 
 void	indexer(t_list **stack_a)

@@ -4,7 +4,8 @@
 #include "../operations/operations.h"
 #include "../utils/utils.h"
 
-void		benchmark_printer(t_bench bench);
+void		benchmark_printer(t_list **stack_a, t_bench bench);
+double		compute_disorder(t_list *stack);
 
 static void	rotate_max(t_list **b, int max_index_pos, int size,
 		t_bench *benchmark)
@@ -57,7 +58,7 @@ void	push_back_to_a(t_list **a, t_list **b, t_bench *benchmark, int bench)
 		benchmark->pa += 1;
 	}
 	if (bench)
-		benchmark_printer(*benchmark);
+		benchmark_printer(a, *benchmark);
 }
 
 static void	process_chunks(t_list **a, t_list **b, t_chunk chunk,
@@ -87,14 +88,15 @@ static void	process_chunks(t_list **a, t_list **b, t_chunk chunk,
 
 void	medium_sort(t_list **a, t_list **b, int bench)
 {
-	int chunk_size;
-	t_chunk chunk;
-	t_bench benchmark;
-	t_list *copy;
+	int		chunk_size;
+	t_chunk	chunk;
+	t_bench	benchmark;
+	t_list	*copy;
 
 	if (!a || !*a)
 		return ;
 	ft_memset(&benchmark, 0, sizeof(t_bench));
+	benchmark.disorder = compute_disorder(*a);
 	chunk_size = get_chunk_size(ft_lstsize(*a));
 	copy = ft_lstmap(*a, empty, &del);
 	buble_sort(&copy);

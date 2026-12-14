@@ -1,10 +1,23 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   simple_sort.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: admobhid <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/14 15:45:13 by admobhid          #+#    #+#             */
+/*   Updated: 2026/12/14 16:04:48 by admobhid         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../ft_printf/ft_printf.h"
 #include "../libft.h"
 #include "../main/main_utils.h"
 #include "../operations/operations.h"
 #include "../utils/utils.h"
 
-void		benchmark_printer(t_bench bench);
+void		benchmark_printer(t_list **stack_a, t_bench bench);
+double		compute_disorder(t_list *stack);
 
 static void	rotate_min(t_list **a, int min_pos, int size, t_bench *benchmark)
 {
@@ -33,6 +46,16 @@ static void	rotate_min(t_list **a, int min_pos, int size, t_bench *benchmark)
 	}
 }
 
+void	push_to_a(t_list **a, t_list **b, t_bench *benchmark)
+{
+	while (*b)
+	{
+		push(b, a);
+		ft_printf("pa\n");
+		benchmark->pa += 1;
+	}
+}
+
 void	simple_sort(t_list **a, t_list **b, int bench)
 {
 	int		size;
@@ -40,23 +63,19 @@ void	simple_sort(t_list **a, t_list **b, int bench)
 	t_bench	benchmark;
 
 	ft_memset(&benchmark, 0, sizeof(t_bench));
+	benchmark.disorder = compute_disorder(*a);
 	while (*a)
 	{
 		min_pos = find_min_position(*a);
 		size = ft_lstsize(*a);
 		rotate_min(a, min_pos, size, &benchmark);
-		if(size==2)
-			break;
+		if (size == 2)
+			break ;
 		push(a, b);
 		ft_printf("pb\n");
 		benchmark.pb += 1;
 	}
-	while (*b)
-	{
-		push(b, a);
-		ft_printf("pa\n");
-		benchmark.pa += 1;
-	}
+	push_to_a(a, b, &benchmark);
 	if (bench)
-		benchmark_printer(benchmark);
+		benchmark_printer(a, benchmark);
 }

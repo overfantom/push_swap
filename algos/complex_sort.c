@@ -4,7 +4,8 @@
 #include "../operations/operations.h"
 #include "../utils/utils.h"
 
-void	benchmark_printer(t_bench bench);
+void	benchmark_printer(t_list **stack_a, t_bench bench);
+double	compute_disorder(t_list *stack);
 void	class_2(t_list **a, t_list **b, t_bench *bench, int n);
 
 void	class(t_list **a, t_list **b, t_bench *bench)
@@ -24,10 +25,11 @@ void	class(t_list **a, t_list **b, t_bench *bench)
 
 void	complex_sort(t_list **a, t_list **b, int bench)
 {
-	t_bench	stats;
+	t_bench	benchmark;
 
-	ft_memset(&stats, 0, sizeof(t_bench));
-	class(a, b, &stats);
+	ft_memset(&benchmark, 0, sizeof(t_bench));
+	benchmark.disorder = compute_disorder(*a);
+	class(a, b, &benchmark);
 	if (bench)
-		benchmark_printer(stats);
+		benchmark_printer(a, benchmark);
 }

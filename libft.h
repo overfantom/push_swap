@@ -6,7 +6,7 @@
 /*   By: admobhid <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 11:43:07 by admobhid          #+#    #+#             */
-/*   Updated: 2026/11/27 02:40:27 by admobhid         ###   ########.fr       */
+/*   Updated: 2026/12/12 18:55:12 by admobhid         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,7 @@ typedef struct s_list
 {
 	void			*content;
 	int				index;
+	int				algo;
 	struct s_list	*next;
 }					t_list;
 
