@@ -1,8 +1,7 @@
 #ifndef UTILS_H
 # define UTILS_H
 
-# include "../libft.h"
-
+#include "../libft/libft.h"
 int		stack_size(t_list *stack);
 int		find_min(t_list *stack);
 int		find_min_position(t_list *stack);

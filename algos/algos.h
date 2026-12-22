@@ -1,7 +1,6 @@
 #ifndef ALGOS_H
 # define ALGOS_H
 
-# include "../libft.h"
 # include "../main/main_utils.h"
 
 void	complex_sort(t_list **stack_A, t_list **stack_B, int bench);

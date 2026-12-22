@@ -6,12 +6,12 @@
 /*   By: admobhid <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 15:45:13 by admobhid          #+#    #+#             */
-/*   Updated: 2026/12/14 16:04:48 by admobhid         ###   ########.fr       */
+/*   Updated: 2026/12/21 19:57:16 by admobhid         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../ft_printf/ft_printf.h"
-#include "../libft.h"
+#include "../libft/libft.h"
 #include "../main/main_utils.h"
 #include "../operations/operations.h"
 #include "../utils/utils.h"

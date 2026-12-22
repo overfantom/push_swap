@@ -1,5 +1,5 @@
 #include "../ft_printf/ft_printf.h"
-#include "../libft.h"
+#include "../libft/libft.h"
 #include "../main/main_utils.h"
 #include "../operations/operations.h"
 

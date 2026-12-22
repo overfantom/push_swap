@@ -1,5 +1,4 @@
-#include "../libft.h"
-
+#include "../libft/libft.h"
 void	swap(t_list **stack)
 {
 	t_list	*first;

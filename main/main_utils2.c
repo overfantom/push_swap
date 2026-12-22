@@ -1,14 +1,17 @@
 #include "main_utils.h"
+#include <stdint.h>
 
 static int	add_number(char *token, t_list **head)
 {
-	int		*tmp;
+	long		*tmp;
 	t_list	*new_node;
 
 	tmp = malloc(sizeof(int));
 	if (!tmp)
 		return (0);
 	*tmp = ft_atoi(token);
+	if(*tmp < -2147483648 || *tmp > 2147483647) 
+		return (free(tmp),0);	
 	if (repetition_check(*head, *tmp))
 		return (free(tmp), 0);
 	new_node = ft_lstnew(tmp);
@@ -20,12 +23,14 @@ static int	add_number(char *token, t_list **head)
 
 static int	add_first_node(char *token, t_list **head)
 {
-	int	*tmp;
+	long	*tmp;
 
 	tmp = malloc(sizeof(int));
 	if (!tmp)
 		return (0);
 	*tmp = ft_atoi(token);
+	if(*tmp < -2147483648 || *tmp > 2147483647) 
+		return (free(tmp),0);
 	*head = ft_lstnew(tmp);
 	if (!*head)
 		return (free(tmp), 0);

@@ -4,10 +4,10 @@
 #include "main_utils.h"
 #include <stdio.h>
 #include <unistd.h>
-
+#include "../ft_printf/ft_printf.h"
 double	compute_disorder(t_list *stack);
 
-void	adaptive_algo(t_list **stack_a, t_list **stack_b, int bench, int algo)
+void	adaptive_algo(t_list **stack_a, t_list **stack_b, int bench)
 {
 	if (compute_disorder(*stack_a) < 0.2)
 		simple_sort(stack_a, stack_b, bench);
@@ -35,7 +35,7 @@ void	algo_choice(t_list **stack_a, t_list **stack_b, int bench, int algo)
 	else if (algo == 4)
 		complex_sort(stack_a, stack_b, bench);
 	else if (algo == 5 || algo == 1)
-		adaptive_algo(stack_a, stack_b, bench, algo);
+		adaptive_algo(stack_a, stack_b, bench);
 }
 
 void	indexer(t_list **stack_a)
@@ -50,6 +50,15 @@ void	indexer(t_list **stack_a)
 	set_rank(stack_a, &copy);
 }
 
+static void	run_program(t_list **stack_a, t_list **stack_b,
+		int bench, int algo)
+{
+	if (compute_disorder(*stack_a) == 0)
+		return ;
+	indexer(stack_a);
+	algo_choice(stack_a, stack_b, bench, algo);
+}
+
 int	main(int ac, char **av)
 {
 	char	**tokens;
@@ -58,23 +67,19 @@ int	main(int ac, char **av)
 	int		algo;
 	int		bench;
 
+	if (ac == 1)
+		return (0);
 	tokens = malloc(sizeof(char *) * (words_counter(ac, av) + 1));
 	bench = 0;
 	stack_a = NULL;
 	stack_b = NULL;
 	if (!words_copy(ac, av, tokens))
-		printf("error");
+		ft_printf("error");
 	algo = create_stack(tokens, &stack_a, &bench);
 	if (!stack_a)
 	{
 		printf("error\n");
 		return (1);
 	}
-	if (bench == 1)
-		printf("bench");
-	if (compute_disorder(stack_a) == 0)
-		return (0);
-	indexer(&stack_a);
-	algo_choice(&stack_a, &stack_b, bench, algo);
-	print_list(stack_a);
+	run_program(&stack_a, &stack_b, bench, algo);
 }

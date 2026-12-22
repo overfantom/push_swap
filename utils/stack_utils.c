@@ -1,4 +1,3 @@
-#include "../libft.h"
 #include "../operations/operations.h"
 
 void	del(void *node)
