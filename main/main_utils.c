@@ -13,7 +13,7 @@ static void	free_words(char **words)
 	free(words);
 }
 
-static void	free_tokens(char **tokens, int count)
+void	free_tokens(char **tokens, int count)
 {
 	int	i;
 

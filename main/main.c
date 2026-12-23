@@ -1,5 +1,5 @@
 #include "../algos/algos.h"
-#include "../libft.h"
+#include "../libft/libft.h"
 #include "../utils/utils.h"
 #include "main_utils.h"
 #include <stdio.h>
@@ -48,6 +48,7 @@ void	indexer(t_list **stack_a)
 	buble_sort(&copy);
 	ranking(&copy);
 	set_rank(stack_a, &copy);
+	ft_lstclear(&copy,&del);
 }
 
 static void	run_program(t_list **stack_a, t_list **stack_b,
@@ -74,12 +75,21 @@ int	main(int ac, char **av)
 	stack_a = NULL;
 	stack_b = NULL;
 	if (!words_copy(ac, av, tokens))
-		ft_printf("error");
+	{
+		write(2,"Error",6);
+		return (1);
+	}
+	if(*tokens==NULL)
+		return (0);
 	algo = create_stack(tokens, &stack_a, &bench);
 	if (!stack_a)
 	{
-		printf("error\n");
+		write(2,"Error",6);;
 		return (1);
 	}
 	run_program(&stack_a, &stack_b, bench, algo);
+	free_tokens(tokens,ac);
+	free(tokens);
+	ft_lstclear(&stack_a,&del);
+	ft_lstclear(&stack_b,&del);
 }

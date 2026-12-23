@@ -1,4 +1,4 @@
-#include "../libft.h"
+#include "../libft/libft.h"
 #include "../operations/operations.h"
 #include "../utils/utils.h"
 

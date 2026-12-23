@@ -10,7 +10,8 @@ int			fine_input(char *tokens);
 int			repetition_check(t_list *head, int tmp);
 int			flag_repititions(int algo, int exist);
 int			create_stack(char **tokens, t_list **head, int *bench);
-void		print_list(t_list *list);
+void			print_list(t_list *list);
+void    	free_tokens(char **tokens, int count);
 
 typedef struct s_bench
 {

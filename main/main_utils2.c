@@ -6,7 +6,7 @@ static int	add_number(char *token, t_list **head)
 	long		*tmp;
 	t_list	*new_node;
 
-	tmp = malloc(sizeof(int));
+	tmp = malloc(sizeof(long));
 	if (!tmp)
 		return (0);
 	*tmp = ft_atoi(token);
@@ -25,7 +25,7 @@ static int	add_first_node(char *token, t_list **head)
 {
 	long	*tmp;
 
-	tmp = malloc(sizeof(int));
+	tmp = malloc(sizeof(long));
 	if (!tmp)
 		return (0);
 	*tmp = ft_atoi(token);

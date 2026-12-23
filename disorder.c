@@ -1,4 +1,4 @@
-#include "../libft/libft.h"
+#include "libft/libft.h"
 double	compute_disorder(t_list *stack)
 {
 	double	mistakes;
