@@ -6,7 +6,7 @@
 /*   By: ourhoutt <ourhoutt@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 19:59:56 by ourhoutt          #+#    #+#             */
-/*   Updated: 2026/12/25 21:23:02 by ourhoutt         ###   ########.fr       */
+/*   Updated: 2026/12/25 21:33:50 by ourhoutt         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void	init_or_free(t_list **stack_a, t_list **stack_b, int *bench, int flag)
 	}
 }
 
-static int	error_exit(char **tokens, int ac, char **av)
+int	error_exit(char **tokens, int ac, char **av)
 {
 	free_tokens(tokens, words_counter(ac, av));
 	ft_putstr_fd("Error\n", 2);

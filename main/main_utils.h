@@ -6,7 +6,7 @@
 /*   By: ourhoutt <ourhoutt@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 20:00:07 by ourhoutt          #+#    #+#             */
-/*   Updated: 2026/12/25 21:25:09 by ourhoutt         ###   ########.fr       */
+/*   Updated: 2026/12/25 21:34:19 by ourhoutt         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 
 void		init_or_free(t_list **stack_a, t_list **stack_b,
 				int *bench, int flag);
+int			error_exit(char **tokens, int ac, char **av);
 int			words_counter(int ac, char **av);
 int			words_copy(int ac, char **av, char **tokens);
 int			is_flag(char *tokens);
