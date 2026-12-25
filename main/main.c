@@ -1,11 +1,23 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ourhoutt <ourhoutt@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/25 20:00:15 by ourhoutt          #+#    #+#             */
+/*   Updated: 2026/12/25 21:21:30 by ourhoutt         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../algos/algos.h"
+#include "../ft_printf/ft_printf.h"
 #include "../libft/libft.h"
 #include "../utils/utils.h"
 #include "main_utils.h"
-#include <stdio.h>
 #include <unistd.h>
-#include "../ft_printf/ft_printf.h"
-double	compute_disorder(t_list *stack);
+
+double		compute_disorder(t_list *stack);
 
 void	adaptive_algo(t_list **stack_a, t_list **stack_b, int bench)
 {
@@ -48,11 +60,10 @@ void	indexer(t_list **stack_a)
 	buble_sort(&copy);
 	ranking(&copy);
 	set_rank(stack_a, &copy);
-	ft_lstclear(&copy,&del);
+	ft_lstclear(&copy, &del);
 }
 
-static void	run_program(t_list **stack_a, t_list **stack_b,
-		int bench, int algo)
+static void	run_program(t_list **stack_a, t_list **stack_b, int bench, int algo)
 {
 	if (compute_disorder(*stack_a) == 0)
 		return ;
@@ -68,28 +79,23 @@ int	main(int ac, char **av)
 	int		algo;
 	int		bench;
 
+	init_or_free(&stack_a, &stack_b, &bench, 1);
 	if (ac == 1)
 		return (0);
+	if (words_counter(ac, av) <= 0)
+		return (write(2, "Error\n", 6), 1);
 	tokens = malloc(sizeof(char *) * (words_counter(ac, av) + 1));
-	bench = 0;
-	stack_a = NULL;
-	stack_b = NULL;
-	if (!words_copy(ac, av, tokens))
-	{
-		write(2,"Error",6);
+	if (!tokens)
 		return (1);
-	}
-	if(*tokens==NULL)
-		return (0);
+	if (!words_copy(ac, av, tokens))
+		return (free(tokens), write(2, "Error\n", 6), 1);
+	if (!tokens[0])
+		return (free(tokens), write(2, "Error\n", 6), 1);
 	algo = create_stack(tokens, &stack_a, &bench);
 	if (!stack_a)
-	{
-		write(2,"Error",6);;
-		return (1);
-	}
+		return (error_exit(tokens, ac, av), 1);
 	run_program(&stack_a, &stack_b, bench, algo);
-	free_tokens(tokens,ac);
-	free(tokens);
-	ft_lstclear(&stack_a,&del);
-	ft_lstclear(&stack_b,&del);
+	free_tokens(tokens, words_counter(ac, av));
+	init_or_free(&stack_a, &stack_b, &bench, 0);
+	return (0);
 }

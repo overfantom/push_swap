@@ -17,5 +17,5 @@ int	ft_printf_char(int c)
 	char	chr;
 
 	chr = c;
-	return (write(1, &chr, 1));
+	return (write(2, &chr, 1));
 }

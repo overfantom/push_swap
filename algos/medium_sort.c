@@ -1,5 +1,16 @@
-#include "../ft_printf/ft_printf.h"
-#include "../libft/libft.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   medium_sort.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ourhoutt <ourhoutt@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/25 16:43:46 by ourhoutt          #+#    #+#             */
+/*   Updated: 2026/12/25 21:09:47 by ourhoutt         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "unistd.h"
 #include "../main/main_utils.h"
 #include "../operations/operations.h"
 #include "../utils/utils.h"
@@ -18,7 +29,7 @@ static void	rotate_max(t_list **b, int max_index_pos, int size,
 		while (rot-- > 0)
 		{
 			rotate(b);
-			ft_printf("rb\n");
+			write(1, "rb\n", 3);
 			benchmark->rb += 1;
 		}
 	}
@@ -28,7 +39,7 @@ static void	rotate_max(t_list **b, int max_index_pos, int size,
 		while (rot-- > 0)
 		{
 			rev_rot(b);
-			ft_printf("rrb\n");
+			write(1, "rrb\n", 4);
 			benchmark->rrb += 1;
 		}
 	}
@@ -54,7 +65,7 @@ void	push_back_to_a(t_list **a, t_list **b, t_bench *benchmark, int bench)
 	{
 		bring_max_to_top(b, benchmark);
 		push(b, a);
-		ft_printf("pa\n");
+		write(1, "pa\n", 3);
 		benchmark->pa += 1;
 	}
 	if (bench)
@@ -74,13 +85,13 @@ static void	process_chunks(t_list **a, t_list **b, t_chunk chunk,
 		if ((*a)->index >= chunk.start && (*a)->index <= chunk.end)
 		{
 			push(a, b);
-			ft_printf("pb\n");
+			write(1, "pb\n", 3);
 			benchmark->pb++;
 		}
 		else
 		{
 			rotate(a);
-			ft_printf("ra\n");
+			write(1, "ra\n", 3);
 			benchmark->ra++;
 		}
 	}

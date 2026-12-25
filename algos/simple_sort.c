@@ -1,16 +1,15 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   simple_sort.c                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: admobhid <marvin@42.fr>                    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/14 15:45:13 by admobhid          #+#    #+#             */
-/*   Updated: 2026/12/21 19:57:16 by admobhid         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   simple_sort.c                                     :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: ourhoutt <ourhoutt@student.1337.ma>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/14 15:45:13 by ourhoutt         #+#    #+#              */
+/*   Updated: 2026/12/25 16:43:54 by ourhoutt        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../ft_printf/ft_printf.h"
 #include "../libft/libft.h"
 #include "../main/main_utils.h"
 #include "../operations/operations.h"
@@ -28,7 +27,7 @@ static void	rotate_min(t_list **a, int min_pos, int size, t_bench *benchmark)
 		while (min_pos > 0)
 		{
 			rotate(a);
-			ft_printf("ra\n");
+			write(1, "ra\n", 3);
 			benchmark->ra += 1;
 			min_pos--;
 		}
@@ -39,7 +38,7 @@ static void	rotate_min(t_list **a, int min_pos, int size, t_bench *benchmark)
 		while (rot > 0)
 		{
 			rev_rot(a);
-			ft_printf("rra\n");
+			write(1, "rra\n", 4);
 			benchmark->rra += 1;
 			rot--;
 		}
@@ -51,7 +50,7 @@ void	push_to_a(t_list **a, t_list **b, t_bench *benchmark)
 	while (*b)
 	{
 		push(b, a);
-		ft_printf("pa\n");
+		write(1, "pa\n", 3);
 		benchmark->pa += 1;
 	}
 }
@@ -72,7 +71,7 @@ void	simple_sort(t_list **a, t_list **b, int bench)
 		if (size == 2)
 			break ;
 		push(a, b);
-		ft_printf("pb\n");
+		write(1, "pb\n", 3);
 		benchmark.pb += 1;
 	}
 	push_to_a(a, b, &benchmark);

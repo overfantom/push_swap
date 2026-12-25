@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: admobhid <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: ourhoutt <ourhoutt@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 11:43:07 by admobhid          #+#    #+#             */
-/*   Updated: 2026/12/22 18:30:55 by admobhid         ###   ########.fr       */
+/*   Updated: 2026/12/25 21:12:34 by ourhoutt         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ char			*ft_strrchr(const char *s, int c);
 int				ft_strncmp(const char *s1, const char *s2, size_t n);
 char			*ft_strnstr(const char *big, const char *little, size_t len);
 char			*ft_strdup(const char *s);
-long				ft_atoi(const char *nptr);
+long			ft_atoi(const char *nptr);
 
 char			*ft_substr(char const *s, unsigned int start, size_t len);
 char			*ft_strjoin(char const *s1, char const *s2);
@@ -58,8 +58,8 @@ void			ft_putnbr_fd(int n, int fd);
 typedef struct s_list
 {
 	void			*content;
-	int			index;
-	int			algo;
+	int				index;
+	int				algo;
 	struct s_list	*next;
 }	t_list;
 

@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main_utils.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ourhoutt <ourhoutt@student.1337            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/25 19:49:10 by ourhoutt          #+#    #+#             */
+/*   Updated: 2026/12/25 19:50:01 by ourhoutt         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "main_utils.h"
 
 static void	free_words(char **words)
@@ -17,12 +29,15 @@ void	free_tokens(char **tokens, int count)
 {
 	int	i;
 
+	if (!tokens)
+		return ;
 	i = 0;
-	while (i < count)
+	while (i < count && tokens[i])
 	{
 		free(tokens[i]);
 		i++;
 	}
+	free(tokens);
 }
 
 int	words_counter(int ac, char **av)

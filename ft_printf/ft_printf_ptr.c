@@ -19,7 +19,7 @@ int	ft_printf_ptr(void *ptr)
 
 	count = 0;
 	if (!ptr)
-		return (write(1, "(nil)", 5));
+		return (write(2, "(nil)", 5));
 	count += ft_printf_str("0x");
 	addr = (unsigned long)ptr;
 	count += ft_printf_hex(addr, "0123456789abcdef");

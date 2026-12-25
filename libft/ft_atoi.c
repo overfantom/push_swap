@@ -21,9 +21,9 @@ int	white_char(char c)
 
 long	ft_atoi(const char *nptr)
 {
-	int	i;
+	int		i;
 	long	n;
-	int	sign;
+	int		sign;
 
 	i = 0;
 	n = 0;
